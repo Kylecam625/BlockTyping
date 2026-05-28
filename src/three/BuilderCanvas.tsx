@@ -25,7 +25,9 @@ export function BuilderCanvas() {
       dpr={[1, 2]}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.35;
+        gl.toneMappingExposure = 1.22;
+        gl.shadowMap.enabled = true;
+        gl.shadowMap.type = THREE.PCFSoftShadowMap;
       }}
       gl={{
         antialias: true,
@@ -34,34 +36,44 @@ export function BuilderCanvas() {
       }}
     >
       <color attach="background" args={[scene.skyBottom]} />
-      <fog attach="fog" args={[scene.fog, 11, 25]} />
-      <hemisphereLight args={[scene.skyTop, "#263529", 1.7]} />
-      <ambientLight intensity={1.48} />
+      <fog attach="fog" args={[scene.fog, 13, 32]} />
+      <hemisphereLight args={[scene.skyTop, "#1f342c", 1.28]} />
+      <ambientLight intensity={0.72} />
       <directionalLight
         castShadow
-        position={[-4.5, 8, 5.5]}
-        intensity={3.2}
-        color={scene.skyTop}
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-        shadow-camera-far={32}
-        shadow-camera-left={-8}
-        shadow-camera-right={8}
-        shadow-camera-top={8}
-        shadow-camera-bottom={-8}
+        position={[-7.5, 9.5, 4.8]}
+        intensity={3.6}
+        color={scene.id === "snow" ? "#f4fbff" : "#ffd08b"}
+        shadow-mapSize-width={1536}
+        shadow-mapSize-height={1536}
+        shadow-camera-far={42}
+        shadow-camera-left={-13}
+        shadow-camera-right={13}
+        shadow-camera-top={12}
+        shadow-camera-bottom={-12}
       />
       <directionalLight
-        position={[4, 5, 4]}
-        intensity={0.92}
-        color="#fff0cc"
+        position={[5.5, 4.5, 6.5]}
+        intensity={0.62}
+        color={scene.rain ? "#9ed2e2" : "#d6f0ff"}
       />
-      <pointLight position={[-2.8, 2.2, 2.8]} intensity={3.1} color="#ff9f45" />
-      <pointLight position={[2.6, 2.2, -2.4]} intensity={1.8} color={scene.accent} />
+      <pointLight
+        position={[-2.8, 2.15, 2.8]}
+        intensity={2.45}
+        distance={5.6}
+        color="#ff9f45"
+      />
+      <pointLight
+        position={[2.6, 2.1, -2.4]}
+        intensity={1.2}
+        distance={6.4}
+        color={scene.accent}
+      />
       <CameraRig
         reducedMotion={reducedMotion}
         completionPulseId={completionPulseId}
       />
-      <EnvironmentScene scene={scene} />
+      <EnvironmentScene scene={scene} reducedMotion={reducedMotion} />
       <BuildingRenderer
         building={building}
         revealedBlockCount={revealedBlockCount}
