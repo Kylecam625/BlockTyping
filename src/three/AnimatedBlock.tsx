@@ -25,6 +25,15 @@ export function AnimatedBlock({
     () => standardMaterialProps(materialKey),
     [materialKey],
   );
+  const sparkleColor =
+    materialKey === "lantern" ||
+    materialKey === "lanternCore" ||
+    materialKey === "warmWindow" ||
+    materialKey === "glassGlow"
+      ? "#ffd36a"
+      : materialKey.startsWith("flower")
+        ? "#f7d37a"
+        : "#16d6b8";
 
   useFrame(() => {
     const mesh = meshRef.current;
@@ -42,18 +51,23 @@ export function AnimatedBlock({
     }
 
     const elapsed = performance.now() - createdAt;
-    const progress = Math.min(1, Math.max(0, elapsed / 360));
+    const progress = Math.min(1, Math.max(0, elapsed / 430));
     const eased = easeOutCubic(progress);
     const settle = easeOutBack(progress);
-    const startY = position[1] + 0.58;
+    const startY = position[1] - 0.46;
+    const squash = Math.sin(progress * Math.PI) * 0.08;
 
     mesh.position.set(
       position[0],
-      startY + (position[1] - startY) * eased + Math.sin(progress * Math.PI) * 0.05,
+      startY + (position[1] - startY) * eased + Math.sin(progress * Math.PI) * 0.055,
       position[2],
     );
-    mesh.rotation.y = (1 - eased) * 0.3;
-    mesh.scale.setScalar(Math.max(0.001, settle));
+    mesh.rotation.set((1 - eased) * 0.08, (1 - eased) * 0.22, 0);
+    mesh.scale.set(
+      Math.max(0.001, settle * (1 + squash * 0.55)),
+      Math.max(0.001, settle * (1 - squash)),
+      Math.max(0.001, settle * (1 + squash * 0.55)),
+    );
     material.opacity = Math.min(materialProps.opacity, 0.18 + eased * 0.82);
   });
 
@@ -71,6 +85,7 @@ export function AnimatedBlock({
       <SparkleBurst
         position={position}
         createdAt={createdAt}
+        color={sparkleColor}
         reducedMotion={reducedMotion}
       />
     </>

@@ -14,27 +14,74 @@ const PHASE_WEIGHT: Record<RevealPhase, number> = {
 
 const MATERIAL_PHASE_HINTS: Partial<Record<MaterialKey, RevealPhase>> = {
   grass: "foundation",
+  grassDark: "foundation",
+  grassLight: "foundation",
   dirt: "foundation",
   stone: "foundation",
   cobblestone: "foundation",
+  pathStone: "foundation",
+  mossStone: "foundation",
   oakPlanks: "walls",
   oakLog: "walls",
+  barkDark: "walls",
   darkOak: "walls",
   plaster: "walls",
   glassGlow: "windows",
+  warmWindow: "windows",
   door: "windows",
   roofTile: "roof",
   roofDark: "roof",
+  roofTrim: "roof",
   lantern: "decor",
+  lanternCore: "final",
+  sunsetGlow: "final",
+  tallGrass: "decor",
   flowerRed: "decor",
   flowerPink: "decor",
   flowerYellow: "decor",
+  flowerWhite: "decor",
+  flowerBlue: "decor",
+  flowerPurple: "decor",
   leaf: "decor",
+  leafLight: "decor",
+  leafDark: "decor",
   water: "decor",
+  reed: "decor",
+  lilyPad: "decor",
   crop: "decor",
   snow: "foundation",
+  barrel: "decor",
+  crate: "decor",
+  smoke: "final",
   awningRed: "roof",
   awningCream: "roof",
+};
+
+const MATERIAL_ORDER_HINTS: Partial<Record<MaterialKey, number>> = {
+  pathStone: -3,
+  mossStone: -2,
+  stone: -1,
+  cobblestone: -1,
+  oakLog: -2,
+  barkDark: -2,
+  darkOak: -1,
+  oakPlanks: 0,
+  plaster: 1,
+  door: -1,
+  glassGlow: 0,
+  warmWindow: 0,
+  roofTile: 0,
+  roofDark: 1,
+  roofTrim: 2,
+  flowerRed: 1,
+  flowerPink: 1,
+  flowerYellow: 1,
+  flowerWhite: 1,
+  flowerBlue: 1,
+  flowerPurple: 1,
+  lanternCore: 4,
+  sunsetGlow: 5,
+  smoke: 6,
 };
 
 export function getRevealPhase(block: VoxelBlock): RevealPhase {
@@ -57,6 +104,13 @@ export function orderBlocks(blocks: VoxelBlock[]): VoxelBlock[] {
 
     if (phaseA !== phaseB) {
       return phaseA - phaseB;
+    }
+
+    const orderA = MATERIAL_ORDER_HINTS[a.materialKey] ?? 0;
+    const orderB = MATERIAL_ORDER_HINTS[b.materialKey] ?? 0;
+
+    if (orderA !== orderB) {
+      return orderA - orderB;
     }
 
     if (a.position[1] !== b.position[1]) {

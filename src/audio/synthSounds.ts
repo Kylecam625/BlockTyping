@@ -47,57 +47,57 @@ export class SynthSoundEngine {
 
     switch (cue) {
       case "correct":
-        this.tone({ frequency: 760, duration: 0.055, gain: 0.035, type: "sine" });
+        this.tone({ frequency: 720, duration: 0.048, gain: 0.022, type: "sine" });
         break;
       case "block":
         this.blockPop();
         break;
       case "word":
-        this.tone({ frequency: 640, endFrequency: 820, duration: 0.12, gain: 0.045 });
+        this.tone({ frequency: 620, endFrequency: 830, duration: 0.13, gain: 0.032 });
         this.tone({
-          frequency: 960,
-          duration: 0.11,
-          gain: 0.026,
+          frequency: 980,
+          duration: 0.12,
+          gain: 0.018,
           delay: 0.035,
           type: "triangle",
         });
         break;
       case "sentence":
-        this.tone({ frequency: 520, endFrequency: 720, duration: 0.16, gain: 0.048 });
+        this.tone({ frequency: 520, endFrequency: 720, duration: 0.17, gain: 0.034 });
         this.tone({
           frequency: 880,
           endFrequency: 1120,
           duration: 0.18,
-          gain: 0.032,
+          gain: 0.022,
           delay: 0.06,
           type: "triangle",
         });
         break;
       case "complete":
-        this.tone({ frequency: 420, endFrequency: 620, duration: 0.3, gain: 0.05 });
+        this.tone({ frequency: 392, endFrequency: 588, duration: 0.34, gain: 0.034 });
         this.tone({
-          frequency: 630,
-          endFrequency: 940,
+          frequency: 588,
+          endFrequency: 880,
           duration: 0.32,
-          gain: 0.044,
+          gain: 0.028,
           delay: 0.06,
           type: "triangle",
         });
         this.tone({
-          frequency: 840,
-          endFrequency: 1260,
-          duration: 0.36,
-          gain: 0.034,
-          delay: 0.13,
+          frequency: 784,
+          endFrequency: 1176,
+          duration: 0.42,
+          gain: 0.022,
+          delay: 0.14,
           type: "sine",
         });
         break;
       case "purchase":
-        this.tone({ frequency: 880, endFrequency: 1180, duration: 0.16, gain: 0.045 });
+        this.tone({ frequency: 880, endFrequency: 1180, duration: 0.16, gain: 0.032 });
         this.tone({
           frequency: 1320,
           duration: 0.12,
-          gain: 0.026,
+          gain: 0.019,
           delay: 0.08,
           type: "sine",
         });
@@ -106,13 +106,13 @@ export class SynthSoundEngine {
         this.tone({
           frequency: 180,
           endFrequency: 130,
-          duration: 0.1,
-          gain: 0.03,
+          duration: 0.095,
+          gain: 0.022,
           type: "triangle",
         });
         break;
       case "button":
-        this.tone({ frequency: 460, duration: 0.045, gain: 0.026, type: "sine" });
+        this.tone({ frequency: 480, duration: 0.04, gain: 0.018, type: "sine" });
         break;
     }
   }
@@ -163,13 +163,13 @@ export class SynthSoundEngine {
     }
 
     const start = context.currentTime;
-    const bufferSize = Math.floor(context.sampleRate * 0.06);
+    const bufferSize = Math.floor(context.sampleRate * 0.07);
     const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
     const channel = buffer.getChannelData(0);
 
     for (let i = 0; i < bufferSize; i += 1) {
       const fade = 1 - i / bufferSize;
-      channel[i] = (Math.random() * 2 - 1) * fade * 0.12;
+      channel[i] = (Math.random() * 2 - 1) * fade * 0.085;
     }
 
     const noise = context.createBufferSource();
@@ -177,12 +177,12 @@ export class SynthSoundEngine {
 
     const filter = context.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = 900;
+    filter.frequency.value = 760;
 
     const gainNode = context.createGain();
     gainNode.gain.setValueAtTime(0.0001, start);
-    gainNode.gain.exponentialRampToValueAtTime(0.032, start + 0.01);
-    gainNode.gain.exponentialRampToValueAtTime(0.0001, start + 0.06);
+    gainNode.gain.exponentialRampToValueAtTime(0.024, start + 0.012);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, start + 0.07);
 
     noise.connect(filter);
     filter.connect(gainNode);

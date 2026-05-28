@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
+    "test:game": "tsx tests/gameSystems.test.ts",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview --host 127.0.0.1",
     "convert:schematics": "tsx scripts/convertSchematics.ts"

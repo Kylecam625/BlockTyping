@@ -22,17 +22,25 @@ export function CameraRig({
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
-    const drift = reducedMotion ? 0 : Math.sin(t * 0.22) * 0.34;
+    const driftX = reducedMotion ? 0 : Math.sin(t * 0.16) * 0.14;
+    const driftZ = reducedMotion ? 0 : Math.cos(t * 0.12) * 0.18;
+    const driftY = reducedMotion ? 0 : Math.sin(t * 0.18 + 1.1) * 0.055;
     const pulseAge = (performance.now() - pulseStart.current) / 1000;
-    const pulse = pulseAge > 0 && pulseAge < 1.2 ? Math.sin(pulseAge * Math.PI) : 0;
+    const pulse = pulseAge > 0 && pulseAge < 1.25 ? Math.sin(pulseAge * Math.PI) : 0;
     const desired = new THREE.Vector3(
-      5.35 + drift * 0.24 - pulse * 0.28,
-      5.35 + Math.sin(t * 0.18) * (reducedMotion ? 0 : 0.1),
-      6.3 - drift * 0.7 - pulse * 0.45,
+      5.55 + driftX - pulse * 0.18,
+      5.42 + driftY + pulse * 0.04,
+      6.55 + driftZ - pulse * 0.28,
     );
+    const lookTarget = target.current.clone();
 
-    camera.position.lerp(desired, 0.045);
-    camera.lookAt(target.current);
+    if (!reducedMotion) {
+      lookTarget.x += Math.sin(t * 0.13) * 0.035;
+      lookTarget.y += Math.cos(t * 0.11) * 0.025;
+    }
+
+    camera.position.lerp(desired, 0.035);
+    camera.lookAt(lookTarget);
   });
 
   return (
@@ -41,7 +49,7 @@ export function CameraRig({
       fov={42}
       near={0.1}
       far={80}
-      position={[5.35, 5.35, 6.3]}
+      position={[5.55, 5.42, 6.55]}
     />
   );
 }
