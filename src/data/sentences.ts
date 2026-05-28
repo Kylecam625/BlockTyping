@@ -1,0 +1,17 @@
+export const SOOTHING_SENTENCES = [
+  "Warm stones line the little path to the front step.",
+  "Soft rain taps the roof while lanterns begin to glow.",
+  "Tiny flowers lean toward the sunset.",
+  "The chimney breathes a little cloud into the evening.",
+  "A wooden door waits kindly at the end of the path.",
+  "Fireflies drift above the garden fence.",
+  "The little house waits under a golden sky.",
+  "Moss grows softly between the old stone bricks.",
+  "The village lights blink awake one by one.",
+  "Rain hums gently on the cottage roof.",
+  "A quiet window shines beside the wooden door.",
+  "Little blocks settle into place with a soft tap.",
+  "The river carries the last bright color of day.",
+  "A small garden grows around the warm porch light.",
+  "Snow rests gently on the sleepy village roofs.",
+] as const;
